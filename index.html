@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8">
+<title>Job Portal</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:#eef2f7;
+}
+
+.container{
+display:flex;
+height:100vh;
+}
+
+/* LEFT PANEL */
+
+.left{
+width:35%;
+background:linear-gradient(135deg,#2563eb,#7c3aed);
+color:white;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:40px;
+}
+
+.logo{
+font-size:40px;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+.left p{
+opacity:0.9;
+}
+
+/* RIGHT PANEL */
+
+.right{
+width:65%;
+background:white;
+padding:40px;
+overflow:auto;
+}
+
+.nav{
+margin-bottom:30px;
+}
+
+.nav button{
+margin-right:10px;
+padding:10px 15px;
+border:none;
+background:#2563eb;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+.nav button:hover{
+background:#1d4ed8;
+}
+
+/* FORM */
+
+input, textarea{
+width:100%;
+padding:10px;
+margin-top:8px;
+margin-bottom:15px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button.submit{
+background:#7c3aed;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:6px;
+cursor:pointer;
+}
+
+button.submit:hover{
+background:#6d28d9;
+}
+
+/* JOB CARD */
+
+.job{
+border:1px solid #ddd;
+border-radius:10px;
+padding:20px;
+margin-bottom:15px;
+background:#f9fafb;
+}
+
+.job h3{
+margin:0;
+color:#2563eb;
+}
+
+.hidden{
+display:none;
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+<!-- LEFT SIDE -->
+
+<div class="left">
+
+<div class="logo">JobPortal</div>
+
+<p>Find your dream job or hire talented candidates easily.</p>
+
+</div>
+
+
+<!-- RIGHT SIDE -->
+
+<div class="right">
+
+<div class="nav">
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('jobs')">Jobs</button>
+<button onclick="showPage('apply')">Apply</button>
+<button onclick="showPage('recruiter')">Recruiter</button>
+</div>
+
+
+<!-- HOME -->
+
+<div id="home">
+
+<h2>Candidate Registration</h2>
+
+<input id="name" placeholder="Full Name">
+<input id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Password">
+
+<button class="submit" onclick="register()">Register</button>
+
+<p id="msg"></p>
+
+</div>
+
+
+<!-- JOB LIST -->
+
+<div id="jobs" class="hidden">
+
+<h2>Available Jobs</h2>
+
+<input id="search" placeholder="Search job..." onkeyup="searchJobs()">
+
+<div id="jobList"></div>
+
+</div>
+
+
+<!-- APPLY -->
+
+<div id="apply" class="hidden">
+
+<h2>Apply for Job</h2>
+
+<input id="candidateName" placeholder="Your Name">
+
+<input id="jobId" placeholder="Job ID">
+
+<input id="resume" placeholder="Resume Link">
+
+<button class="submit" onclick="applyJob()">Apply</button>
+
+<p id="applyMsg"></p>
+
+</div>
+
+
+<!-- RECRUITER -->
+
+<div id="recruiter" class="hidden">
+
+<h2>Post Job</h2>
+
+<input id="title" placeholder="Job Title">
+
+<input id="company" placeholder="Company">
+
+<textarea id="description" placeholder="Job Description"></textarea>
+
+<button class="submit" onclick="postJob()">Post Job</button>
+
+</div>
+
+
+</div>
+</div>
+
+
+<script>
+
+let jobs=[]
+
+function showPage(page){
+
+document.querySelectorAll(".right > div").forEach(p=>{
+p.classList.add("hidden")
+})
+
+document.getElementById(page).classList.remove("hidden")
+
+if(page==="jobs"){
+displayJobs()
+}
+
+}
+
+
+function register(){
+
+let name=document.getElementById("name").value
+
+document.getElementById("msg").innerText=
+"Welcome "+name+"! Registration successful."
+
+}
+
+
+function postJob(){
+
+let title=document.getElementById("title").value
+let company=document.getElementById("company").value
+let description=document.getElementById("description").value
+
+let job={
+id:jobs.length+1,
+title,
+company,
+description
+}
+
+jobs.push(job)
+
+alert("Job posted!")
+
+displayJobs()
+
+}
+
+
+function displayJobs(){
+
+let list=document.getElementById("jobList")
+
+list.innerHTML=""
+
+jobs.forEach(job=>{
+
+list.innerHTML+=`
+
+<div class="job">
+
+<h3>${job.title}</h3>
+
+<p><b>Company:</b> ${job.company}</p>
+
+<p>${job.description}</p>
+
+<p><b>Job ID:</b> ${job.id}</p>
+
+</div>
+
+`
+
+})
+
+}
+
+
+function searchJobs(){
+
+let keyword=document.getElementById("search").value.toLowerCase()
+
+let list=document.getElementById("jobList")
+
+list.innerHTML=""
+
+jobs.filter(j=>j.title.toLowerCase().includes(keyword))
+
+.forEach(job=>{
+
+list.innerHTML+=`
+
+<div class="job">
+
+<h3>${job.title}</h3>
+
+<p><b>Company:</b> ${job.company}</p>
+
+<p>${job.description}</p>
+
+<p><b>Job ID:</b> ${job.id}</p>
+
+</div>
+
+`
+
+})
+
+}
+
+
+function applyJob(){
+
+let name=document.getElementById("candidateName").value
+
+document.getElementById("applyMsg").innerText=
+name+" applied successfully!"
+
+}
+
+</script>
+
+</body>
+</html>
